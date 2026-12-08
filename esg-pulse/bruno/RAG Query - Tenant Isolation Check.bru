@@ -1,0 +1,22 @@
+meta {
+  name: RAG Query - Tenant Isolation Check
+  type: http
+  seq: 13
+}
+
+post {
+  url: {{baseUrl}}/api/v1/esg/rag/query
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "question": "Quel est le montant de l'amende de 4.2 M€ reçue en Espagne ?",
+    "companyId": "CORP-MAT-09"
+  }
+}

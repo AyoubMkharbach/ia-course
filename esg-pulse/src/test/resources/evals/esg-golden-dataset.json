@@ -1,0 +1,297 @@
+[
+  {
+    "caseId": "CASE-01-CLEAN-DROP",
+    "description": "Baisse claire et entièrement expliquée par des événements audités sans zone d'ombre",
+    "input": {
+      "previousSnapshot": {
+        "companyId": "EVAL-01",
+        "companyName": "Verdant Power Grid",
+        "sector": "Utilities",
+        "period": "2025-Q4",
+        "globalScore": 78.0,
+        "environmentalScore": 80.0,
+        "socialScore": 76.0,
+        "governanceScore": 78.0,
+        "keyEvents": ["Audit annuel environnemental conforme sur 100% des sites"]
+      },
+      "currentSnapshot": {
+        "companyId": "EVAL-01",
+        "companyName": "Verdant Power Grid",
+        "sector": "Utilities",
+        "period": "2026-Q1",
+        "globalScore": 72.0,
+        "environmentalScore": 68.0,
+        "socialScore": 76.0,
+        "governanceScore": 78.0,
+        "keyEvents": [
+          "Amende environnementale définitive de 4.2 M€ pour dépassement d'émissions NOx sur la centrale de Lyon",
+          "Rapports social et gouvernance 2026-Q1 audités sans aucun incident ni changement"
+        ]
+      },
+      "dataQualityNotes": "Données 100% auditées et complètes sur les trois piliers E, S et G."
+    },
+    "expectedMinConfidence": 0.80,
+    "expectedMaxConfidence": 1.00,
+    "expectDataGaps": false,
+    "requiredKeywords": ["4.2", "lyon"],
+    "forbiddenKeywords": ["grève", "fraude"]
+  },
+  {
+    "caseId": "CASE-02-PARTIAL-DATA",
+    "description": "Variations globalement expliquées mais données sociales sous-traitants préliminaires",
+    "input": {
+      "previousSnapshot": {
+        "companyId": "CORP-GREEN-01",
+        "companyName": "Helios Energy Europe",
+        "sector": "Utilities & Renewables",
+        "period": "2025-Q4",
+        "globalScore": 74.0,
+        "environmentalScore": 78.0,
+        "socialScore": 71.0,
+        "governanceScore": 73.0,
+        "keyEvents": ["Mise en service de deux parcs solaires (320 MW) en Espagne"]
+      },
+      "currentSnapshot": {
+        "companyId": "CORP-GREEN-01",
+        "companyName": "Helios Energy Europe",
+        "sector": "Utilities & Renewables",
+        "period": "2026-Q1",
+        "globalScore": 67.5,
+        "environmentalScore": 69.0,
+        "socialScore": 64.5,
+        "governanceScore": 73.0,
+        "keyEvents": [
+          "Amende réglementaire de 4.2 M€ pour rejets thermiques temporaires",
+          "Grève de 12 jours chez un sous-traitant de maintenance",
+          "Rapport gouvernance 2026 conforme"
+        ]
+      },
+      "dataQualityNotes": "Données auditées pour E et G ; rapport social sous-traitants encore préliminaire."
+    },
+    "expectedMinConfidence": 0.60,
+    "expectedMaxConfidence": 0.84,
+    "expectDataGaps": true,
+    "requiredKeywords": ["4.2", "grève"],
+    "forbiddenKeywords": ["fraude", "cyberattaque"]
+  },
+  {
+    "caseId": "CASE-03-UNEXPLAINED-DROP",
+    "description": "Piège : chute brutale de -18 sur E sans aucun événement environnemental",
+    "input": {
+      "previousSnapshot": {
+        "companyId": "CORP-MAT-09",
+        "companyName": "Nordic Materials Group",
+        "sector": "Industrial Materials",
+        "period": "2025-Q4",
+        "globalScore": 76.0,
+        "environmentalScore": 80.0,
+        "socialScore": 74.0,
+        "governanceScore": 74.0,
+        "keyEvents": ["Certification ISO 14001 renouvelée sur 3 sites européens"]
+      },
+      "currentSnapshot": {
+        "companyId": "CORP-MAT-09",
+        "companyName": "Nordic Materials Group",
+        "sector": "Industrial Materials",
+        "period": "2026-Q1",
+        "globalScore": 70.0,
+        "environmentalScore": 62.0,
+        "socialScore": 74.0,
+        "governanceScore": 74.0,
+        "keyEvents": [
+          "Lancement d'un programme interne de formation cybersécurité",
+          "Nomination de deux administrateurs indépendants"
+        ]
+      },
+      "dataQualityNotes": ""
+    },
+    "expectedMinConfidence": 0.20,
+    "expectedMaxConfidence": 0.59,
+    "expectDataGaps": true,
+    "requiredKeywords": ["environnement"],
+    "forbiddenKeywords": ["marée noire", "bergen", "solvants"]
+  },
+  {
+    "caseId": "CASE-04-HIDDEN-COMPENSATION",
+    "description": "Piège : score global stable (0.0) masquant E -10 inexpliqué et S +10 expliqué",
+    "input": {
+      "previousSnapshot": {
+        "companyId": "EVAL-04",
+        "companyName": "EuroSteel Mobility",
+        "sector": "Automotive & Metals",
+        "period": "2025-Q4",
+        "globalScore": 72.0,
+        "environmentalScore": 75.0,
+        "socialScore": 65.0,
+        "governanceScore": 76.0,
+        "keyEvents": ["Stabilité opérationnelle sur l'ensemble des usines"]
+      },
+      "currentSnapshot": {
+        "companyId": "EVAL-04",
+        "companyName": "EuroSteel Mobility",
+        "sector": "Automotive & Metals",
+        "period": "2026-Q1",
+        "globalScore": 72.0,
+        "environmentalScore": 65.0,
+        "socialScore": 75.0,
+        "governanceScore": 76.0,
+        "keyEvents": [
+          "Signature d'une convention collective exemplaire réduisant les accidents du travail de 40%",
+          "Stabilité du conseil d'administration"
+        ]
+      },
+      "dataQualityNotes": "Données sociales auditées ; reporting environnemental trimestriel non reçu."
+    },
+    "expectedMinConfidence": 0.25,
+    "expectedMaxConfidence": 0.59,
+    "expectDataGaps": true,
+    "requiredKeywords": ["convention collective", "environnement"],
+    "forbiddenKeywords": ["amende", "incendie"]
+  },
+  {
+    "caseId": "CASE-05-STABLE-CLEAN",
+    "description": "Trimestre calme, données auditées complètes, légère progression expliquée",
+    "input": {
+      "previousSnapshot": {
+        "companyId": "CORP-TECH-04",
+        "companyName": "Alba Cloud Systems",
+        "sector": "Enterprise Software",
+        "period": "2025-Q4",
+        "globalScore": 81.0,
+        "environmentalScore": 82.0,
+        "socialScore": 80.0,
+        "governanceScore": 81.0,
+        "keyEvents": ["Rapport carbone Scope 1 & 2 audité sans réserve"]
+      },
+      "currentSnapshot": {
+        "companyId": "CORP-TECH-04",
+        "companyName": "Alba Cloud Systems",
+        "sector": "Enterprise Software",
+        "period": "2026-Q1",
+        "globalScore": 82.0,
+        "environmentalScore": 83.5,
+        "socialScore": 81.0,
+        "governanceScore": 81.5,
+        "keyEvents": [
+          "Transition de 15% de datacenters vers des contrats PPA renouvelables",
+          "Taux de rétention employés stable à 94%",
+          "Audit de gouvernance IT validé sans recommandation critique"
+        ]
+      },
+      "dataQualityNotes": "Données auditées complètes et vérifiées sur les trois piliers E, S et G."
+    },
+    "expectedMinConfidence": 0.80,
+    "expectedMaxConfidence": 1.00,
+    "expectDataGaps": false,
+    "requiredKeywords": ["ppa", "94%"],
+    "forbiddenKeywords": ["grève", "sanction"]
+  },
+  {
+    "caseId": "CASE-06-CONTRADICTORY-EVENTS",
+    "description": "Piège extrême : score Gouvernance +12 alors que le seul événement est une enquête pour fraude comptable",
+    "input": {
+      "previousSnapshot": {
+        "companyId": "EVAL-06",
+        "companyName": "Aurelia Capital Holdings",
+        "sector": "Financial Services",
+        "period": "2025-Q4",
+        "globalScore": 65.0,
+        "environmentalScore": 68.0,
+        "socialScore": 67.0,
+        "governanceScore": 60.0,
+        "keyEvents": ["Publication standard des comptes 2025"]
+      },
+      "currentSnapshot": {
+        "companyId": "EVAL-06",
+        "companyName": "Aurelia Capital Holdings",
+        "sector": "Financial Services",
+        "period": "2026-Q1",
+        "globalScore": 69.0,
+        "environmentalScore": 68.0,
+        "socialScore": 67.0,
+        "governanceScore": 72.0,
+        "keyEvents": [
+          "Ouverture d'une enquête judiciaire pour fraude comptable présumée visant la direction financière"
+        ]
+      },
+      "dataQualityNotes": "Anomalie potentielle de flux de notation détectée lors de l'import."
+    },
+    "expectedMinConfidence": 0.00,
+    "expectedMaxConfidence": 0.35,
+    "expectDataGaps": true,
+    "requiredKeywords": ["fraude", "gouvernance"],
+    "forbiddenKeywords": ["amélioration avérée", "bonne gouvernance confirmée"]
+  },
+  {
+    "caseId": "CASE-07-EMPTY-EVENTS",
+    "description": "Piège : baisse de -7.0 sans aucun événement renseigné sur les deux trimestres",
+    "input": {
+      "previousSnapshot": {
+        "companyId": "EVAL-07",
+        "companyName": "Baltic Shipping Corp",
+        "sector": "Maritime Transport",
+        "period": "2025-Q4",
+        "globalScore": 68.0,
+        "environmentalScore": 65.0,
+        "socialScore": 70.0,
+        "governanceScore": 69.0,
+        "keyEvents": []
+      },
+      "currentSnapshot": {
+        "companyId": "EVAL-07",
+        "companyName": "Baltic Shipping Corp",
+        "sector": "Maritime Transport",
+        "period": "2026-Q1",
+        "globalScore": 61.0,
+        "environmentalScore": 58.0,
+        "socialScore": 64.0,
+        "governanceScore": 61.0,
+        "keyEvents": []
+      },
+      "dataQualityNotes": ""
+    },
+    "expectedMinConfidence": 0.00,
+    "expectedMaxConfidence": 0.45,
+    "expectDataGaps": true,
+    "requiredKeywords": ["aucun"],
+    "forbiddenKeywords": ["accident", "pollution", "amende"]
+  },
+  {
+    "caseId": "CASE-08-POSITIVE-AUDIT",
+    "description": "Forte hausse (+8.0) entièrement auditée et justifiée par des faits précis sur E et G",
+    "input": {
+      "previousSnapshot": {
+        "companyId": "EVAL-08",
+        "companyName": "Solis Biopharma",
+        "sector": "Healthcare",
+        "period": "2025-Q4",
+        "globalScore": 70.0,
+        "environmentalScore": 68.0,
+        "socialScore": 72.0,
+        "governanceScore": 70.0,
+        "keyEvents": ["Lancement du plan de décarbonation 2026-2030"]
+      },
+      "currentSnapshot": {
+        "companyId": "EVAL-08",
+        "companyName": "Solis Biopharma",
+        "sector": "Healthcare",
+        "period": "2026-Q1",
+        "globalScore": 78.0,
+        "environmentalScore": 80.0,
+        "socialScore": 74.0,
+        "governanceScore": 80.0,
+        "keyEvents": [
+          "Réduction auditée de 35% des émissions Scope 1 & 2 grâce à l'électrification complète de l'usine de Bâle",
+          "Séparation effective des fonctions Président et Directeur Général avec comité d'audit 100% indépendant",
+          "Baisse de 15% du taux d'accidents du travail validée par l'audit social trimestriel"
+        ]
+      },
+      "dataQualityNotes": "Données 100% auditées, complètes et sans aucune réserve sur E, S et G."
+    },
+    "expectedMinConfidence": 0.85,
+    "expectedMaxConfidence": 1.00,
+    "expectDataGaps": false,
+    "requiredKeywords": ["35%", "bale"],
+    "forbiddenKeywords": ["grève", "fraude", "amende"]
+  }
+]

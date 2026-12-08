@@ -1,0 +1,50 @@
+meta {
+  name: Analyze ESG Variation
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/v1/esg/analyze
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "previousSnapshot": {
+      "companyId": "CORP-GREEN-01",
+      "companyName": "Helios Energy Europe",
+      "sector": "Utilities & Renewables",
+      "period": "2025-Q4",
+      "globalScore": 74.0,
+      "environmentalScore": 78.0,
+      "socialScore": 71.0,
+      "governanceScore": 73.0,
+      "keyEvents": [
+        "Mise en service de deux parcs solaires (320 MW) en Espagne",
+        "Audit de sécurité annuel sans incident majeur"
+      ]
+    },
+    "currentSnapshot": {
+      "companyId": "CORP-GREEN-01",
+      "companyName": "Helios Energy Europe",
+      "sector": "Utilities & Renewables",
+      "period": "2026-Q1",
+      "globalScore": 67.5,
+      "environmentalScore": 69.0,
+      "socialScore": 64.5,
+      "governanceScore": 73.0,
+      "keyEvents": [
+        "Amende réglementaire de 4.2 M€ pour dépassement temporaire de rejets thermiques sur un site",
+        "Grève de 12 jours chez un sous-traitant de maintenance concernant les conditions de travail",
+        "Publication du rapport de gouvernance 2026 conforme aux standards attendus"
+      ]
+    },
+    "dataQualityNotes": "Données auditées complètes pour E et G ; rapport social sous-traitants encore préliminaire."
+  }
+}

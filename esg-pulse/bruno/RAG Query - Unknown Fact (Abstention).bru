@@ -1,0 +1,22 @@
+meta {
+  name: RAG Query - Unknown Fact (Abstention)
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{baseUrl}}/api/v1/esg/rag/query
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "question": "Quel est le salaire fixe et variable du PDG de Nordic Materials Group en 2026 ?",
+    "companyId": "CORP-MAT-09"
+  }
+}

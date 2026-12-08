@@ -1,0 +1,27 @@
+meta {
+  name: Investigate ESG Drop (Agent)
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/api/v1/esg/investigate
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "question": "Pourquoi le score Environnement de Nordic Materials Group a-t-il chuté au 2026-Q1 ? Vérifie les controverses documentées et, si un incident grave explique cette chute, soumets une demande d'alerte conformité pour validation humaine."
+  }
+}
+
+script:post-response {
+  if (res.body && res.body.pendingApprovalId) {
+    bru.setVar("lastApprovalId", res.body.pendingApprovalId);
+  }
+}

@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: esg-pulse
+  ai:
+    google:
+      genai:
+        api-key: ${GEMINI_API_KEY}
+        chat:
+          options:
+            model: ${GEMINI_MODEL:gemini-3.5-flash-lite}
+            temperature: 0.2
+            max-output-tokens: 2048
+    mcp:
+      server:
+        name: esg-pulse-mcp
+        version: 1.0.0
+        protocol: STREAMABLE
+
+esg:
+  ai:
+    prompt-version: v3
+    analysis-prompt: classpath:/prompts/esg-variation-analysis-v3.st
+    workflow:
+      pillar-prompt: classpath:/prompts/esg-pillar-analysis-v1.st
+      synthesis-prompt: classpath:/prompts/esg-synthesis-v1.st
+      evaluator-prompt: classpath:/prompts/esg-evaluator-v1.st
+      max-evaluator-iterations: 2
+      pillar-timeout-seconds: 15
+    agent:
+      investigation-prompt: classpath:/prompts/esg-investigation-agent-v1.st
+    rag:
+      answer-prompt: classpath:/prompts/esg-rag-answer-v1.st
+
+logging:
+  level:
+    com.iacourse.esgpulse: INFO
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always

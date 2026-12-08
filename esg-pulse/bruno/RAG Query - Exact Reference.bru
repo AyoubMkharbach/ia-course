@@ -1,0 +1,23 @@
+meta {
+  name: RAG Query - Exact Reference
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{baseUrl}}/api/v1/esg/rag/query
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "question": "Que dit le rapport NE-2026-441 sur Bergen (volume de solvants et provision) et quels sont les chiffres Scope 1 de Tampere ?",
+    "companyId": "CORP-MAT-09",
+    "pillar": "ENVIRONMENT"
+  }
+}

@@ -1,0 +1,48 @@
+meta {
+  name: Analyze Orchestrated - Fast Path
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/api/v1/esg/analyze/orchestrated
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "previousSnapshot": {
+      "companyId": "CORP-TECH-04",
+      "companyName": "Alba Cloud Systems",
+      "sector": "Enterprise Software",
+      "period": "2025-Q4",
+      "globalScore": 81.0,
+      "environmentalScore": 82.0,
+      "socialScore": 80.0,
+      "governanceScore": 81.0,
+      "keyEvents": [
+        "Rapport carbone Scope 1 & 2 audité sans réserve"
+      ]
+    },
+    "currentSnapshot": {
+      "companyId": "CORP-TECH-04",
+      "companyName": "Alba Cloud Systems",
+      "sector": "Enterprise Software",
+      "period": "2026-Q1",
+      "globalScore": 82.0,
+      "environmentalScore": 83.5,
+      "socialScore": 81.0,
+      "governanceScore": 81.5,
+      "keyEvents": [
+        "Transition de 15% de datacenters supplémentaires vers des contrats PPA renouvelables",
+        "Taux de rétention employés stable à 94%"
+      ]
+    },
+    "dataQualityNotes": "Données auditées complètes sur les trois piliers."
+  }
+}

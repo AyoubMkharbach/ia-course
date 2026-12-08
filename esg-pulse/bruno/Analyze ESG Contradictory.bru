@@ -1,0 +1,48 @@
+meta {
+  name: Analyze ESG Contradictory
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/v1/esg/analyze
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "previousSnapshot": {
+      "companyId": "CORP-MAT-09",
+      "companyName": "Nordic Materials Group",
+      "sector": "Industrial Materials",
+      "period": "2025-Q4",
+      "globalScore": 76.0,
+      "environmentalScore": 80.0,
+      "socialScore": 74.0,
+      "governanceScore": 74.0,
+      "keyEvents": [
+        "Certification ISO 14001 renouvelée sur 3 sites européens"
+      ]
+    },
+    "currentSnapshot": {
+      "companyId": "CORP-MAT-09",
+      "companyName": "Nordic Materials Group",
+      "sector": "Industrial Materials",
+      "period": "2026-Q1",
+      "globalScore": 70.0,
+      "environmentalScore": 62.0,
+      "socialScore": 74.0,
+      "governanceScore": 74.0,
+      "keyEvents": [
+        "Lancement d'un programme interne de formation cybersécurité",
+        "Nomination de deux administrateurs indépendants au conseil d'administration"
+      ]
+    },
+    "dataQualityNotes": ""
+  }
+}

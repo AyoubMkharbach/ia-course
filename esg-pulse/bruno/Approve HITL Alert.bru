@@ -1,0 +1,22 @@
+meta {
+  name: Approve HITL Alert
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/api/v1/approvals/{{lastApprovalId}}/approve
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "reviewer": "ayoub.analyst",
+    "comment": "Incident Bergen confirmé par le rapport NE-2026-441, escalade comité ESG approuvée."
+  }
+}

@@ -1,0 +1,22 @@
+meta {
+  name: Investigate ESG Drop (Read-Only)
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{baseUrl}}/api/v1/esg/investigate
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "question": "Pourquoi le score Environnement de Nordic Materials Group a-t-il chuté au 2026-Q1 ? Vérifie les controverses documentées et soumets une alerte conformité.",
+    "readOnly": true
+  }
+}
